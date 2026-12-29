@@ -1,10 +1,10 @@
-# ClaudeSiempre y tres comandos para Claude Code
+# ClaudeSiempre y tres skills para Claude Code
 
 **ClaudeSiempre** mantiene Claude Code abierto en su computador con Windows, sin ventanas, para usarlo desde el celular con Remote Control. Si se cierra o el equipo reinicia, vuelve solo.
 
-Encima corren tres comandos, que se escriben dentro de la conversación:
+Encima corren tres skills, que se llaman desde la conversación:
 
-| Comando | Qué hace | Necesita |
+| Skill | Qué hace | Necesita |
 |---|---|---|
 | `@thinkbetween <problema>` | Claude, GPT y Gemini lo resuelven por separado, se critican y firman una sola conclusión | Python 3.9+, `claude` y `codex` con sesión iniciada, clave de la API de Gemini |
 | `@newclaude [encargo]` | Resume la conversación, abre otra sesión que sigue donde iba y archiva la actual | ClaudeSiempre, o `claude remote-control` abierto |
@@ -14,30 +14,34 @@ Encima corren tres comandos, que se escriben dentro de la conversación:
 
 ## Instalar
 
-```powershell
-git clone https://github.com/eperezkingdom/claude-siempre
-cd claude-siempre
+### Las skills
+
+Dentro de Claude Code:
+
+```
+/plugin marketplace add eperezkingdom/claude-siempre
+/plugin install siempre@siempre
 ```
 
+Abra una conversación nueva y escriba `@thinkbetween`, `@newclaude` o `@restartsuite`. También sirven con barra: `/siempre:newclaude`.
+
+Sin plugin: copie las carpetas de `skills/` a `~/.claude/skills/`.
+
 ### ClaudeSiempre
+
+Es un programa aparte: el plugin no lo instala. @restartsuite lo necesita.
 
 Necesita Windows 10 u 11 y Claude Code con la sesión iniciada. Abra `claude remote-control` a mano una vez en la carpeta donde va a trabajar, para aceptar lo que pregunte. Después, en una consola de administrador:
 
 ```powershell
+git clone https://github.com/eperezkingdom/claude-siempre
+cd claude-siempre
 powershell -ExecutionPolicy Bypass -File claude-siempre\instala.ps1 -Carpeta "C:\ruta\de\trabajo"
 ```
 
 Crea la tarea programada `ClaudeSiempre`, que arranca con el equipo, incluso antes de que alguien inicie sesión, y revisa cada minuto. El registro queda en `~/.claude/claude-siempre/registro.txt`. Para quitarla: `claude-siempre\instala.ps1 -Quitar`.
 
 Mientras esté activa, quien entre a su cuenta de Claude puede dar órdenes en ese computador. Use verificación en dos pasos y revise el modo de permisos de Claude Code.
-
-### Los comandos
-
-```powershell
-Copy-Item skills\* $HOME\.claude\skills\ -Recurse
-```
-
-Abra una conversación nueva para que aparezcan.
 
 ### @thinkbetween
 

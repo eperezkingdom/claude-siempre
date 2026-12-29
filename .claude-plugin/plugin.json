@@ -1,0 +1,10 @@
+{
+  "name": "siempre",
+  "description": "Tres skills en español: @thinkbetween (tres IA deciden juntas), @newclaude (relevo de conversación) y @restartsuite (reiniciar Windows y seguir donde iba)",
+  "version": "1.0.0",
+  "author": { "name": "eperezkingdom" },
+  "homepage": "https://github.com/eperezkingdom/claude-siempre",
+  "repository": "https://github.com/eperezkingdom/claude-siempre",
+  "license": "MIT",
+  "keywords": ["español", "remote-control", "windows", "council", "handoff"]
+}

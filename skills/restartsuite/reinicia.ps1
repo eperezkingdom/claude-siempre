@@ -1,7 +1,7 @@
 # @restartsuite: reinicia Windows y deja anotada la conversación que hay que retomar.
 # Uso: reinicia.ps1 -Sesion session_xxx [-Ensayo]      Necesita permisos de administrador y la tarea «ClaudeSiempre» (ver README).
 param([Parameter(Mandatory)][string]$Sesion, [switch]$Ensayo)
-$A = $PSScriptRoot; $pf = "$HOME\.claude\claude-siempre\pendiente.json"
+$A = "$HOME\.claude\claude-siempre"; $pf = "$A\pendiente.json"
 if ($Sesion -notmatch '^session_\w+$') { 'sesion no valida'; exit 2 }
 if (-not (Test-Path "$A\relevo.md") -or ((Get-Date) - (Get-Item "$A\relevo.md").LastWriteTime).TotalMinutes -gt 60) { 'falta un relevo.md reciente'; exit 3 }
 if ((Get-ScheduledTask 'ClaudeSiempre' -EA 0).State -in $null, 'Disabled') { 'falta la tarea ClaudeSiempre'; exit 4 }

@@ -5,13 +5,13 @@ description: Úsalo cuando el usuario escriba «@restartsuite» (solo o con enca
 
 # @restartsuite: reiniciar y seguir donde íbamos
 
-Con **seguir**: lea `relevo.md` en esta carpeta y `~/.claude/claude-siempre/registro.txt`, compruebe que todo volvió y continúe. No reinicie.
+Con **seguir**: lea `relevo.md` y `registro.txt` en `~/.claude/claude-siempre/`, compruebe que todo volvió y continúe. No reinicie.
 
 1. **Momento.** Escribir `@restartsuite` ya es la autorización. Si corre una copia, una publicación o un trabajo largo, espere a que termine.
 2. **Guarde** lo pendiente. Avise si se pierde algo sin guardar en programas abiertos: Windows los cierra a la fuerza.
-3. **Relevo** en `relevo.md`, en esta carpeta: encargo, en qué quedó, decisiones con las palabras del usuario, restricciones y pendientes.
+3. **Relevo** en `~/.claude/claude-siempre/relevo.md`: encargo, en qué quedó, decisiones con las palabras del usuario, restricciones y pendientes.
 4. **Id** con `get_session` (servidor `claude-code-remote`). Ensayo: `powershell -ExecutionPolicy Bypass -File <esta carpeta>/reinicia.ps1 -Sesion <id> -Ensayo` debe decir «listo para reiniciar».
-5. **Despertador:** `send_later` a 12 minutos: «Volvió el reinicio de @restartsuite: leer relevo.md y registro.txt, comprobar, contarle al usuario en dos líneas y seguir».
+5. **Despertador:** `send_later` a 12 minutos: «Volvió el reinicio de @restartsuite: leer ~/.claude/claude-siempre/relevo.md y registro.txt, comprobar, contarle al usuario en dos líneas y seguir».
 6. **Diga en dos líneas** qué va a pasar y corra el mismo comando sin `-Ensayo` como último paso del turno.
 
 ## Cómo vuelve

@@ -1,0 +1,12 @@
+{
+  "name": "siempre",
+  "owner": { "name": "eperezkingdom" },
+  "metadata": { "description": "ClaudeSiempre y sus skills para Claude Code, en español" },
+  "plugins": [
+    {
+      "name": "siempre",
+      "source": "./",
+      "description": "@thinkbetween, @newclaude y @restartsuite"
+    }
+  ]
+}
